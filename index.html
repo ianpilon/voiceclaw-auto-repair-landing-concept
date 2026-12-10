@@ -28,6 +28,25 @@
     .vc-glow { text-shadow: 0 0 26px rgba(200,255,26,.45); }
     .phone-pulse { animation: vcPulse 1.4s ease-in-out infinite; }
     @keyframes vcPulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+    /* Live demo: phone mock-up and chat */
+    .vd-phone { max-width: 360px; background: #FFFFFF; border: 10px solid #090E1F; border-radius: 42px; overflow: hidden; box-shadow: 0 30px 70px -40px rgba(9,14,31,.35); transition: outline-color .2s; outline: 3px solid transparent; outline-offset: 3px; }
+    .vd-phone.live { outline-color: #5B7CFF; }
+    .vd-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px 12px; border-bottom: 1px solid rgba(9,14,31,.08); font-size: 14px; }
+    .vd-state { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #8A90A0; }
+    .vd-phone.live .vd-state { color: #090E1F; }
+    .vd-chat { height: 380px; overflow-y: auto; padding: 16px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .vd-hint { margin: auto; color: #8A90A0; font-size: 14px; text-align: left; }
+    .vd-bubble { max-width: 86%; padding: 10px 14px; border-radius: 17px; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+    .vd-bubble.user { align-self: flex-end; background: #6B7280; color: #F6F7F4; border-bottom-right-radius: 5px; font-weight: 500; }
+    .vd-bubble.bot { align-self: flex-start; background: #F6F7F4; color: #090E1F; border-bottom-left-radius: 5px; }
+    .vd-controls { max-width: 360px; margin-top: 20px; }
+    .vd-ask { text-align: left; font: inherit; font-size: 15px; color: #090E1F; background: #FFFFFF; border: 1px solid rgba(9,14,31,.12); border-radius: 999px; padding: 10px 16px; cursor: pointer; transition: border-color .15s; }
+    .vd-ask:hover { border-color: rgba(9,14,31,.5); }
+    .vd-ask:focus-visible, #vd-call:focus-visible { outline: 2px solid #5B7CFF; outline-offset: 3px; }
+    .vd-row { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid rgba(9,14,31,.08); }
+    .vd-row:last-child { border-bottom: 0; }
+    .vd-row span:first-child { color: #4A5163; }
+    .vd-row span:last-child { font-weight: 500; text-align: right; }
     @media (prefers-reduced-motion: reduce) { .phone-pulse, .animate-pulse { animation: none; } }
   </style>
 </head>
@@ -328,29 +347,56 @@
     </div>
   </section>
 
-  <!-- Live Demo Invitation -->
+  <!-- Live Demo: talk to a synthetic shop's front desk in the browser -->
   <section id="live-demo" class="bg-vc-paper py-20">
     <div class="max-w-6xl mx-auto px-6">
-    <div class="max-w-3xl">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-vc-line mb-6">
-        <span class="w-2 h-2 rounded-full vc-dot phone-pulse"></span>
-        <span class="text-xs font-medium text-vc-ink uppercase tracking-wide">Live demo available</span>
+      <div class="grid md:grid-cols-2 gap-12 lg:gap-16 items-start">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-vc-line mb-6">
+            <span class="w-2 h-2 rounded-full vc-dot phone-pulse"></span>
+            <span class="text-xs font-medium text-vc-ink uppercase tracking-wide">Live demo</span>
+          </div>
+          <h2 class="text-3xl md:text-4xl font-medium tracking-tight leading-tight mb-6">
+            Try it right here.
+          </h2>
+          <p class="text-vc-ink text-lg mb-8 leading-relaxed">
+            You are the customer. The shop is Kestrel Lane Auto, a synthetic shop we made up for this demo. Start the call and talk to its front desk, or pick a line below to watch a sample call. No phone number needed.
+          </p>
+          <div class="text-xs font-medium text-vc-ink uppercase tracking-[0.16em] mb-3">Watch a sample call</div>
+          <div class="flex flex-col items-start gap-2 mb-8">
+            <button type="button" class="vd-ask" data-sim="0">"I need brakes on a 2018 Accord."</button>
+            <button type="button" class="vd-ask" data-sim="1">"My check engine light came on this morning."</button>
+            <button type="button" class="vd-ask" data-sim="2">"How much for an oil change on a 2021 RAV4?"</button>
+          </div>
+          <p class="text-sm text-vc-ink2 mb-6">
+            This is a demonstration with synthetic data. Nothing is really booked and no text is sent. A live call ends after two minutes.
+          </p>
+          <a href="https://cal.com/ian-pilon/20min" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-transparent border border-vc-ink/25 text-vc-ink font-medium text-base hover:border-vc-ink/60 transition-all">
+            Book a call →
+          </a>
+        </div>
+        <div>
+          <div class="vd-phone" id="vd-phone">
+            <div class="vd-bar">
+              <span class="font-medium">Kestrel Lane Auto</span>
+              <span class="vd-state" id="vd-state">standby</span>
+            </div>
+            <div class="vd-chat" id="vd-chat" aria-live="polite">
+              <div class="vd-hint">Start the call, or pick a sample line.</div>
+            </div>
+          </div>
+          <div class="vd-controls">
+            <button type="button" id="vd-call" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-vc-cta text-vc-dink font-medium text-base hover:shadow-xl transition-all">
+              Start the call
+            </button>
+            <p class="text-sm text-vc-ink2 mt-3" id="vd-status">Your browser will ask to use the microphone.</p>
+          </div>
+          <div class="vc-card p-5 mt-6" id="vd-owner" hidden>
+            <div class="text-xs font-medium text-vc-ink uppercase tracking-[0.16em] mb-3">What the shop owner gets by text</div>
+            <div id="vd-owner-body" class="text-sm text-vc-ink leading-relaxed"></div>
+          </div>
+        </div>
       </div>
-      <h2 class="text-3xl md:text-4xl font-medium tracking-tight leading-tight mb-6">
-        Try calling VoiceClaw yourself.
-      </h2>
-      <p class="text-vc-ink text-lg mb-8 leading-relaxed">
-        Call the demo number and say "I need brakes on a 2018 Accord" or "my check engine light came on this morning" or "can you service a 2022 Tesla Model 3." See what an AI that actually asks the right auto-shop questions sounds like, before you hire one.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-3">
-        <a href="https://cal.com/ian-pilon/20min" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-vc-cta text-vc-dink font-medium text-base hover:shadow-xl transition-all">
-          Book a call →
-        </a>
-      </div>
-      <p class="text-sm text-vc-ink2 mt-4">
-        We are signing our first shops now. Real conversation, not a sales pitch.
-      </p>
-    </div>
     </div>
   </section>
 
@@ -426,7 +472,7 @@
             <span class="transition-transform group-open:rotate-45 text-2xl text-vc-muted">+</span>
           </summary>
           <p class="text-vc-ink2 mt-4 leading-relaxed">
-            It's trained on auto-shop language: wait-jobs, drop-offs, diagnostics, OBD-II codes, hybrid vs. diesel vs. EV triage, make / model / year / trim qualification, VIN lookup, check-engine lights, brake pads vs. pads-and-rotors, alignments. Not everything. It's not a master tech, it's a front-desk assistant. It knows when to book and when to hand off to you. Try the demo number and say something that would stump a generic answering service ("2018 Civic with a P0420 code, intermittent"). Compare that to Ruby or Rosie.
+            It's trained on auto-shop language: wait-jobs, drop-offs, diagnostics, OBD-II codes, hybrid vs. diesel vs. EV triage, make / model / year / trim qualification, VIN lookup, check-engine lights, brake pads vs. pads-and-rotors, alignments. Not everything. It's not a master tech, it's a front-desk assistant. It knows when to book and when to hand off to you. Try the live demo on this page and say something that would stump a generic answering service ("2018 Civic with a P0420 code, intermittent"). Compare that to Ruby or Rosie.
           </p>
         </details>
         <details class="group border-b border-vc-line pb-6">
@@ -526,6 +572,204 @@
       <span>VoiceClaw: AI front desk for independent auto repair shops. Built for the calls your hands can't reach.</span>
     </div>
   </footer>
+
+  <script type="module">
+    // Live demo. Voice runs in the browser through Vapi, with the assistant defined
+    // here on the page. There is no phone number and no server behind it.
+    const VAPI_PUBLIC_KEY = "c7d496d8-e4fb-44fe-9ffe-755d41ae32c3";
+    const SHOP = "Kestrel Lane Auto";
+    const $ = (id) => document.getElementById(id);
+    const chat = $("vd-chat"), phone = $("vd-phone"), stateEl = $("vd-state"), callBtn = $("vd-call"), statusEl = $("vd-status");
+
+    // The next two working days, so the open times always sound current.
+    function workDays() {
+      const names = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+      const out = []; const d = new Date();
+      while (out.length < 2) { d.setDate(d.getDate() + 1); if (d.getDay() >= 1 && d.getDay() <= 5) out.push(names[d.getDay()]); }
+      return out;
+    }
+    const [DAY1, DAY2] = workDays();
+
+    // ---------- the phone screen ----------
+    function clearChat() { chat.innerHTML = ""; }
+    function addBubble(role, text) {
+      const hint = chat.querySelector(".vd-hint"); if (hint) hint.remove();
+      const b = document.createElement("div");
+      b.className = "vd-bubble " + (role === "user" ? "user" : "bot");
+      b.textContent = text;
+      chat.appendChild(b);
+      chat.scrollTop = chat.scrollHeight;
+    }
+    function setPhone(label, live) { stateEl.textContent = label; phone.classList.toggle("live", !!live); }
+
+    // ---------- what the owner gets ----------
+    function showOwner(title, rows, note) {
+      const body = $("vd-owner-body");
+      body.innerHTML = "";
+      const h = document.createElement("div"); h.className = "font-medium mb-2"; h.textContent = title; body.appendChild(h);
+      rows.forEach(([k, v]) => {
+        if (!v) return;
+        const r = document.createElement("div"); r.className = "vd-row";
+        const a = document.createElement("span"); a.textContent = k;
+        const b = document.createElement("span"); b.textContent = v;
+        r.append(a, b); body.appendChild(r);
+      });
+      if (note) { const n = document.createElement("div"); n.className = "text-vc-ink2 mt-3"; n.textContent = note; body.appendChild(n); }
+      $("vd-owner").hidden = false;
+    }
+    function hideOwner() { $("vd-owner").hidden = true; }
+    function ownerFromTool(name, a) {
+      const car = [a.year, a.make, a.model].filter(Boolean).join(" ");
+      if (name === "book_appointment") {
+        showOwner("New booking from " + SHOP + " front desk", [
+          ["Customer", a.customer_name], ["Vehicle", car], ["Problem", a.concern],
+          ["When", [a.day, a.time].filter(Boolean).join(", ")], ["Visit", a.visit_type]
+        ], "A reminder text goes to the customer the day before.");
+      } else if (name === "request_quote") {
+        showOwner("Quote request from " + SHOP + " front desk", [
+          ["Customer", a.customer_name], ["Vehicle", car], ["Job", a.job]
+        ], "The customer was told you will call back with a price within the hour.");
+      }
+    }
+
+    // ---------- sample calls (scripted, no microphone, no cost) ----------
+    const SIMS = [
+      { lines: [
+          ["bot", "Thanks for calling " + SHOP + ". This is the front desk assistant. How can I help?"],
+          ["user", "I need brakes on a 2018 Accord."],
+          ["bot", "I can get that booked. What are you noticing? Grinding, squealing, or a soft pedal?"],
+          ["user", "Grinding from the front when I stop."],
+          ["bot", "Got it. I have " + DAY1 + " at 9:30 in the morning or 2:00 in the afternoon. Which works?"],
+          ["user", DAY1 + " at 9:30. I'll drop it off."],
+          ["bot", "And your first name?"],
+          ["user", "Dana."],
+          ["bot", "You're booked, Dana. " + DAY1 + " at 9:30, front brakes on the 2018 Accord, drop-off. You'll get a text reminder the day before."] ],
+        tool: ["book_appointment", { customer_name: "Dana", year: "2018", make: "Honda", model: "Accord", concern: "Grinding from the front brakes when stopping", day: DAY1, time: "9:30 am", visit_type: "Drop-off" }] },
+      { lines: [
+          ["bot", "Thanks for calling " + SHOP + ". This is the front desk assistant. How can I help?"],
+          ["user", "My check engine light came on this morning."],
+          ["bot", "Let's get it looked at. What's the year, make and model?"],
+          ["user", "2016 Ford Escape."],
+          ["bot", "Is the light steady or flashing, and is the car driving normally?"],
+          ["user", "Steady. It drives fine."],
+          ["bot", "Good, that's safe to drive in. I have " + DAY1 + " at 2:00 or " + DAY2 + " at 8:00 for a diagnostic. It takes about an hour, so you can wait."],
+          ["user", DAY2 + " at 8. I'll wait. It's Marcus."],
+          ["bot", "Booked, Marcus. " + DAY2 + " at 8:00, check engine diagnostic on the 2016 Escape. You'll get a text reminder the day before."] ],
+        tool: ["book_appointment", { customer_name: "Marcus", year: "2016", make: "Ford", model: "Escape", concern: "Check engine light on, steady, drives normally", day: DAY2, time: "8:00 am", visit_type: "Wait" }] },
+      { lines: [
+          ["bot", "Thanks for calling " + SHOP + ". This is the front desk assistant. How can I help?"],
+          ["user", "How much for an oil change on a 2021 RAV4?"],
+          ["bot", "I don't give prices myself, so you get the right one. I'll have the owner call you back with a price within the hour. Can I get your first name?"],
+          ["user", "Priya."],
+          ["bot", "Thanks, Priya. Is it the regular RAV4 or the hybrid?"],
+          ["user", "The hybrid."],
+          ["bot", "Got it. Oil change on a 2021 RAV4 hybrid. You'll hear back within the hour."] ],
+        tool: ["request_quote", { customer_name: "Priya", year: "2021", make: "Toyota", model: "RAV4 hybrid", job: "Oil change" }] }
+    ];
+    let simRun = 0;
+    async function playSim(i) {
+      if (callState !== "idle") return;
+      const run = ++simRun; const sim = SIMS[i];
+      clearChat(); hideOwner(); setPhone("sample call", true);
+      statusEl.textContent = "Playing a sample call.";
+      for (const [role, text] of sim.lines) {
+        await new Promise(r => setTimeout(r, role === "user" ? 900 : 1300));
+        if (run !== simRun) return;
+        addBubble(role, text);
+      }
+      await new Promise(r => setTimeout(r, 700));
+      if (run !== simRun) return;
+      ownerFromTool(sim.tool[0], sim.tool[1]);
+      setPhone("standby", false);
+      statusEl.textContent = "Sample call finished. Start a live call to try it yourself.";
+    }
+    document.querySelectorAll(".vd-ask").forEach(b => b.addEventListener("click", () => playSim(Number(b.dataset.sim))));
+
+    // ---------- the live call ----------
+    const PROMPT = `You are the front desk phone assistant for ${SHOP}, an independent auto repair shop. A customer has called. Your words are spoken aloud, so use short plain sentences, no lists, and ask one question at a time.
+
+Shop facts:
+- Hours: Monday to Friday 8:00 am to 5:30 pm. Saturday 9:00 am to 1:00 pm. Closed Sunday.
+- Services: general repair, brakes, tires, oil changes, alignments, check engine diagnostics. Gas and hybrid vehicles. For electric vehicles, tires and brakes only. No diesel work.
+- Open appointment times: ${DAY1} at 9:30 am, ${DAY1} at 2:00 pm, ${DAY2} at 8:00 am, ${DAY2} at 11:00 am. Offer two of these. Do not invent other times.
+
+How to handle the call:
+1. Find out what the customer needs.
+2. Get the vehicle: year, make and model. Ask whether it is a hybrid, diesel or electric only if that matters for the job.
+3. Ask one useful question about the problem, the way a good service advisor would. For a check engine light, ask if it is steady or flashing. If it is flashing, tell them not to drive it.
+4. To book: offer two open times, ask whether they will wait or drop the vehicle off, and ask for their first name. Then call the book_appointment tool with everything you have. After that, confirm the booking aloud in one sentence and say they will get a text reminder the day before.
+5. If they ask for a price: never give a price, a range or an estimate. Say the owner will call back with a price within the hour, ask for their first name, then call the request_quote tool. You may still offer to book a time.
+6. If the vehicle or job is one the shop does not do, say so plainly and politely.
+
+Rules:
+- Ask for a first name only. Never ask for a phone number, an address, an email or payment details. If asked, say the shop will use the number they are calling from.
+- Never promise parts are in stock.
+- Keep every turn under about 25 words.
+- If asked whether you are a real person: say you are an AI assistant, and that this is a demonstration with a made-up shop, so nothing is really booked.
+- When the customer has what they need, say goodbye.`;
+
+    const tool = (name, description, props, required) => ({ type: "function", async: true, function: { name, description, parameters: { type: "object", properties: props, required } } });
+    const str = (description) => ({ type: "string", description });
+    function assistantConfig() {
+      return {
+        firstMessage: "Thanks for calling " + SHOP + ". This is the front desk assistant. How can I help?",
+        model: {
+          provider: "openai", model: "gpt-4o", temperature: 0.3,
+          messages: [{ role: "system", content: PROMPT }],
+          tools: [
+            tool("book_appointment", "Record a confirmed appointment so the shop owner sees it. Call it once, as soon as the customer has agreed to a day and time.",
+              { customer_name: str("First name only"), year: str("Vehicle year"), make: str("Vehicle make"), model: str("Vehicle model, with hybrid or electric if said"),
+                concern: str("What the customer says is wrong, in a few words"), day: str("Day of the appointment, for example Thursday"), time: str("Time, for example 9:30 am"),
+                visit_type: str("Wait or Drop-off") }, ["year", "make", "model", "day", "time"]),
+            tool("request_quote", "Record that the customer wants a price, so the owner can call back. Call it once.",
+              { customer_name: str("First name only"), year: str("Vehicle year"), make: str("Vehicle make"), model: str("Vehicle model"), job: str("The job they want a price for") }, ["job"])
+          ]
+        },
+        voice: { provider: "vapi", voiceId: "Elliot" },
+        transcriber: { provider: "deepgram", model: "nova-2", language: "en" },
+        clientMessages: ["transcript", "tool-calls", "status-update"],
+        endCallPhrases: ["goodbye", "bye bye"],
+        maxDurationSeconds: 120,
+        backgroundDenoisingEnabled: true
+      };
+    }
+
+    let vapi = null, callState = "idle";
+    function setCall(state, message) {
+      callState = state;
+      if (state === "idle") { callBtn.textContent = "Start the call"; setPhone("standby", false); }
+      if (state === "connecting") { callBtn.textContent = "Connecting"; setPhone("connecting", false); }
+      if (state === "active") { callBtn.textContent = "End the call"; setPhone("live", true); }
+      if (message !== undefined) statusEl.textContent = message;
+    }
+    async function ensureVapi() {
+      if (vapi) return vapi;
+      const { default: Vapi } = await import("https://esm.sh/@vapi-ai/web@2.3.8");
+      vapi = new Vapi(VAPI_PUBLIC_KEY);
+      vapi.on("call-start", () => setCall("active", "Connected. Talk the way you would on the phone. Headphones help."));
+      vapi.on("call-end", () => setCall("idle", "Call ended. Start again, or book a call with us."));
+      vapi.on("error", (e) => { console.error("Voice error", e); setCall("idle", "The voice call could not start. You can still watch a sample call."); });
+      vapi.on("message", (msg) => {
+        if (msg?.type === "transcript" && msg.transcriptType === "final" && msg.transcript) addBubble(msg.role === "user" ? "user" : "bot", msg.transcript);
+        if (msg?.type === "tool-calls") {
+          for (const call of (msg.toolCallList || msg.toolCalls || [])) {
+            let args = call?.function?.arguments ?? call?.arguments ?? {};
+            if (typeof args === "string") { try { args = JSON.parse(args); } catch { args = {}; } }
+            ownerFromTool(call?.function?.name || call?.name, args);
+          }
+        }
+      });
+      return vapi;
+    }
+    callBtn.addEventListener("click", async () => {
+      if (callState === "active") { vapi?.stop(); return; }
+      if (callState === "connecting") return;
+      simRun++; clearChat(); hideOwner();
+      setCall("connecting", "Asking your browser for the microphone.");
+      try { await (await ensureVapi()).start(assistantConfig()); }
+      catch (e) { console.error(e); setCall("idle", "The voice call could not start. You can still watch a sample call."); }
+    });
+  </script>
 
 </body>
 </html>
