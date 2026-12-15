@@ -75,19 +75,27 @@
   <!-- Hero Section -->
   <div class="vc-hero">
   <section class="max-w-6xl mx-auto px-6 pt-20 pb-16">
-    <div class="mb-4">
-      <div class="max-w-3xl">
+    <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-10">
+      <div class="lg:col-span-5">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-vc-line mb-8">
           <span class="w-2 h-2 rounded-full vc-dot animate-pulse"></span>
           <span class="text-xs font-medium text-vc-ink uppercase tracking-wide">Built for independent auto repair shops</span>
         </div>
-        <h1 class="text-5xl md:text-6xl font-medium tracking-tight leading-tight mb-6">
+        <h1 class="text-4xl md:text-5xl lg:text-[2.6rem] xl:text-5xl font-medium tracking-tight leading-tight">
           Never miss a customer call,
           even when both hands are under a hood.
         </h1>
-        <p class="text-lg text-vc-ink2 mb-10 leading-relaxed">
-          You can't answer your phone from a lift with a scan tool in your hand. Neither can your tech. And when the front desk is with another customer, somebody has to walk across the shop to catch the phone. VoiceClaw answers with auto-shop intelligence. Knows how to ask about the car, qualifies the job, and either books the appointment or hands you a clean message so you can finish the alignment first.
-        </p>
+      </div>
+      <!-- Film: a customer call answered and booked -->
+      <div class="lg:col-span-7">
+        <video class="w-full rounded-2xl border border-vc-line shadow-xl bg-black" style="aspect-ratio:16/9" controls playsinline preload="none" poster="shop-call-poster.jpg">
+          <source src="shop-call.mp4" type="video/mp4">
+        </video>
+        <p class="text-sm text-vc-ink2 mt-3">Watch a customer call get answered and booked. 65 seconds, with sound.</p>
+      </div>
+    </div>
+    <div class="mb-4">
+      <div class="max-w-3xl">
         <div class="flex flex-col sm:flex-row gap-3 mb-4">
           <a href="https://cal.com/ian-pilon/20min" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-vc-cta text-vc-dink font-medium text-base hover:shadow-xl transition-all">
           Book a call →
@@ -103,14 +111,6 @@
           <strong class="text-vc-ink">We set it up for you.</strong> One short call about your shop, then we build your agent and switch it on. Month-to-month, cancel anytime, keep your number. No dashboard to learn. We are signing our first shops now. Expect a real conversation, not a sales pitch.
         </p>
       </div>
-    </div>
-
-    <!-- Film: a customer call answered and booked -->
-    <div class="mt-10 mb-10">
-      <video class="w-full rounded-2xl border border-vc-line shadow-xl bg-black" style="aspect-ratio:16/9" controls playsinline preload="none" poster="shop-call-poster.jpg">
-        <source src="shop-call.mp4" type="video/mp4">
-      </video>
-      <p class="text-sm text-vc-ink2 mt-3">Watch a customer call get answered and booked. 65 seconds, with sound.</p>
     </div>
 
     <!-- Stats Row -->
