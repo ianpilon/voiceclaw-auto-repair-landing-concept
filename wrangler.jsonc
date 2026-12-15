@@ -1,0 +1,8 @@
+{
+  // Publishes this folder as a static site at https://autoshop.voiceclaw.ca (Cloudflare Workers static assets).
+  // To publish: npx wrangler@latest deploy
+  "name": "voiceclaw-autoshop",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "assets": { "directory": "." }
+}
