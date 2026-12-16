@@ -102,8 +102,8 @@
       <!-- Film: a customer call answered and booked -->
       <div class="lg:col-span-7">
         <div class="relative">
-          <video id="hero-film" class="w-full rounded-2xl border border-vc-line shadow-xl bg-black block" style="aspect-ratio:16/9" playsinline preload="none" poster="shop-call-poster.jpg">
-            <source src="shop-call.mp4?v=15" type="video/mp4">
+          <video id="hero-film" class="w-full rounded-2xl border border-vc-line shadow-xl bg-black block" style="aspect-ratio:16/9" playsinline preload="none" poster="shop-call-poster.jpg?v=16">
+            <source src="shop-call.mp4?v=16" type="video/mp4">
           </video>
           <button id="hero-film-play" type="button" aria-label="Play the film" class="absolute inset-0 w-full h-full flex items-center justify-center rounded-2xl cursor-pointer group" style="background:transparent;border:0">
             <span class="flex items-center justify-center rounded-full transition-transform group-hover:scale-105" style="width:96px;height:96px;background:rgba(9,14,31,.55);border:2px solid rgba(255,255,255,.85);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)">
@@ -119,7 +119,7 @@
             v.addEventListener('ended', function () { v.controls = false; v.load(); b.style.display = 'flex'; });
           })();
         </script>
-        <p class="text-sm text-vc-ink2 mt-3">Watch a customer call get answered and booked. 65 seconds, with sound.</p>
+        <p class="text-sm text-vc-ink2 mt-3">Watch a customer call get answered and booked. About a minute, with sound.</p>
       </div>
     </div>
     <!-- Stats Row -->
@@ -129,12 +129,12 @@
         <div class="text-xs md:text-sm text-vc-ink2 font-medium">Phone coverage, even when your front desk is with another customer</div>
       </div>
       <div>
-        <div class="text-3xl md:text-4xl font-light tracking-tight mb-1">$250</div>
-        <div class="text-xs md:text-sm text-vc-ink2 font-medium">What one missed call costs a repair shop in lost work, on average</div>
+        <div class="text-3xl md:text-4xl font-light tracking-tight mb-1">70%</div>
+        <div class="text-xs md:text-sm text-vc-ink2 font-medium">Of bookings at independent repair shops are made by phone, in a 2025 study of service customers</div>
       </div>
       <div>
-        <div class="text-3xl md:text-4xl font-light tracking-tight mb-1">Up to 21%</div>
-        <div class="text-xs md:text-sm text-vc-ink2 font-medium">Of auto service calls are missed or handled badly, in one industry study</div>
+        <div class="text-3xl md:text-4xl font-light tracking-tight mb-1">1 in 8</div>
+        <div class="text-xs md:text-sm text-vc-ink2 font-medium">Calls to auto service shops never reach a person, in a study of 8.7 million calls</div>
       </div>
     </div>
   </section>
@@ -196,7 +196,7 @@
         Your phone is a hundred feet away from the shop floor, and it keeps ringing.
       </h2>
       <p class="text-vc-dink2 text-lg mb-12 max-w-2xl">
-        Every missed call is a brake job, a timing belt, a diagnostic. Half of them are quote-shoppers calling four shops, picking the cheapest, ghosting the rest. The other half are real bookings. You can't tell which one is which if nobody answers, and you can't be on the shop floor and at the front desk at the same time. A tech who leaves the shop floor to answer the phone just lost a billable hour to take a call about oil-change pricing.
+        A missed call can be a brake job, a timing belt, a diagnostic. About half the calls a shop gets are about booking work. The rest are price checks, updates on a car and suppliers. You can't tell which one is which if nobody answers, and you can't be on the shop floor and at the front desk at the same time. A tech who leaves the shop floor to answer the phone just gave up billable time to take a call about oil-change pricing.
       </p>
 
       <div class="grid md:grid-cols-3 gap-5">
@@ -431,40 +431,48 @@
         <div>
           <div class="text-xs font-medium text-vc-ink uppercase tracking-[0.16em] mb-4">The Math</div>
           <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-tight mb-6">
-            <span class="vc-hl">$54,000</span> a year in work you're not losing to missed calls.
+            <span class="vc-hl">$31,000</span> a year in work you're not losing to missed calls.
           </h2>
           <p class="text-vc-ink2 text-lg leading-relaxed mb-6">
             VoiceClaw captures the repair orders you're losing to voicemail and keeps your techs on the shop floor, not on the phone. This is the arithmetic for one example shop. On a call, we run it with your numbers.
           </p>
           <p class="text-sm text-vc-ink2">
-            Example shop, in US dollars. Call studies put missed calls between about 10% and 21%, and one puts the average missed call at $250. The 40% that VoiceClaw turns into booked jobs is our own cautious estimate. Sources: <a class="underline" href="https://www.marchex.com/up-to-21-percent-of-automotive-service-customer-calls-go-unanswered-creating-significant-revenue-leakage/" target="_blank" rel="noopener">Marchex</a> and <a class="underline" href="https://marketrealist.com/automotive/the-250-per-call-problem-silently-draining-auto-repair-shop-revenue/" target="_blank" rel="noopener">Market Realist</a>.
+            Example shop, in US dollars. Nobody has published measured call figures for independent shops, so calls a month and the share who book are our own estimates. The 13% and the share of calls about booking come from a study of 8.7 million calls to auto service chains (Marchex, 2019). The share who would not have called back draws on that study and on 3.9 million missed calls to small businesses (Quo, 2026). The typical repair order of $400 to $599 is from the <a class="underline" href="https://img.ratchetandwrench.com/files/base/ebm/ratchetandwrench/document/2026/06/6a4277e469691969c387beca-2026_rwindustry_survey_fnl.pdf" target="_blank" rel="noopener">Ratchet+Wrench 2026 survey</a> of 430 shops.
           </p>
         </div>
         <div class="bg-vc-paper border border-vc-line rounded-2xl p-2">
           <div class="divide-y divide-vc-line">
             <div class="flex items-center justify-between gap-4 px-5 py-4">
               <span class="text-vc-ink">Calls the shop gets in a month</span>
-              <span class="font-medium">300</span>
+              <span class="font-medium">550</span>
             </div>
             <div class="flex items-center justify-between gap-4 px-5 py-4">
-              <span class="text-vc-ink">Calls nobody answers, at 15%</span>
-              <span class="font-medium">45</span>
+              <span class="text-vc-ink">Calls that never reach a person, at 13%</span>
+              <span class="font-medium">72</span>
             </div>
             <div class="flex items-center justify-between gap-4 px-5 py-4">
-              <span class="text-vc-ink">Missed calls VoiceClaw turns into booked jobs, at 40%</span>
-              <span class="font-medium">18</span>
+              <span class="text-vc-ink">Of those, calls about booking a job, at 45%</span>
+              <span class="font-medium">32</span>
             </div>
             <div class="flex items-center justify-between gap-4 px-5 py-4">
-              <span class="text-vc-ink">What one missed call costs the shop</span>
-              <span class="font-medium">$250</span>
+              <span class="text-vc-ink">Callers who book when VoiceClaw answers, at 40%</span>
+              <span class="font-medium">13</span>
+            </div>
+            <div class="flex items-center justify-between gap-4 px-5 py-4">
+              <span class="text-vc-ink">Bookings the shop would otherwise have lost, about half</span>
+              <span class="font-medium">6.5</span>
+            </div>
+            <div class="flex items-center justify-between gap-4 px-5 py-4">
+              <span class="text-vc-ink">What a typical job is worth</span>
+              <span class="font-medium">$400</span>
             </div>
             <div class="flex items-center justify-between gap-4 px-5 py-4">
               <span class="text-vc-ink">Work brought back each month</span>
-              <span class="font-medium">$4,500</span>
+              <span class="font-medium">$2,600</span>
             </div>
             <div class="flex items-center justify-between gap-4 px-5 py-4 bg-vc-accent/30 rounded-xl">
               <span class="font-medium">Work brought back each year</span>
-              <span class="font-medium text-vc-ink">$54,000</span>
+              <span class="font-medium text-vc-ink">$31,000</span>
             </div>
           </div>
         </div>
