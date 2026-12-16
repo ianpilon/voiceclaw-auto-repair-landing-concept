@@ -289,62 +289,9 @@
           <div class="text-sm text-vc-ink2" data-card="say"></div>
         </div>
       </div>
-      <p class="text-sm text-vc-ink2 mt-4">Each example uses a job worth <span data-usd="400">$572</span>. We count only half of the booked work as work you would have lost, because about half of those callers would have called back anyway. The most you ever pay in a month is <span data-usd="1200">$1,716</span>, however many jobs we book.</p>
+      <p class="text-sm text-vc-ink2 mt-5 max-w-4xl">Each example uses a job worth <span data-usd="400">$572</span>. We count only half of the booked work as work you would have lost, because about half of those callers would have called back anyway.</p>
+      <p class="text-sm text-vc-ink2 mt-3 max-w-4xl"><strong class="text-vc-ink">The whole price:</strong> <span data-usd="400">$572</span> a month, which includes your first 10 booked jobs. <span data-usd="25">$36</span> for each booked job after that. Never more than <span data-usd="1200">$1,716</span> in a month. One-time setup of <span data-usd="1000">$1,430</span>, and we build your agent for you. A booked job is an appointment VoiceClaw puts on your schedule. It counts even if the customer does not show up, so the agent texts each customer a reminder. The monthly minimum will include a set amount of call time, and we are setting that amount with our first shops. Month-to-month. Cancel anytime.</p>
 
-      <div class="grid md:grid-cols-2 gap-12 lg:gap-16 items-start mt-14">
-        <div>
-          <div class="text-xs font-medium text-vc-ink uppercase tracking-[0.16em] mb-4">The price list</div>
-          <div class="bg-white border border-vc-line rounded-2xl p-2">
-            <div class="divide-y divide-vc-line">
-              <div class="flex items-center justify-between gap-4 px-5 py-4">
-                <span class="text-vc-ink">Monthly minimum. It includes your first 10 booked jobs.</span>
-                <span class="font-medium" data-usd="400">$572</span>
-              </div>
-              <div class="flex items-center justify-between gap-4 px-5 py-4">
-                <span class="text-vc-ink">Each booked job after the first 10</span>
-                <span class="font-medium" data-usd="25">$36</span>
-              </div>
-              <div class="flex items-center justify-between gap-4 px-5 py-4">
-                <span class="text-vc-ink">The most you pay in any month, however many jobs we book</span>
-                <span class="font-medium" data-usd="1200">$1,716</span>
-              </div>
-              <div class="flex items-center justify-between gap-4 px-5 py-4">
-                <span class="text-vc-ink">One-time setup. We build your agent for you.</span>
-                <span class="font-medium" data-usd="1000">$1,430</span>
-              </div>
-            </div>
-          </div>
-          <p class="text-sm text-vc-ink2 mt-5">
-            A booked job is an appointment VoiceClaw puts on your schedule. It counts even if the customer does not show up, so the agent texts each customer a reminder. The monthly minimum will include a set amount of call time, and we are setting that amount with our first shops. Month-to-month. Cancel anytime.
-          </p>
-        </div>
-        <details class="roi bg-white border border-vc-line rounded-2xl p-7">
-          <summary class="cursor-pointer text-xs font-medium text-vc-ink uppercase tracking-[0.16em]">Try your own numbers</summary>
-          <label class="block text-vc-ink mt-6" for="roi-jobs">
-            <span class="flex items-baseline justify-between gap-4"><span>Jobs VoiceClaw books for you in a month</span><span class="text-2xl font-medium" id="roi-jobs-out">13</span></span>
-            <input type="range" id="roi-jobs" min="5" max="60" step="1" value="13">
-          </label>
-          <label class="block text-vc-ink mt-6" for="roi-value">
-            <span class="flex items-baseline justify-between gap-4"><span>What a typical job is worth at your shop</span><span class="text-2xl font-medium" id="roi-value-out">$572</span></span>
-            <input type="range" id="roi-value" min="200" max="1000" step="25" value="400">
-          </label>
-          <div class="mt-8 border-t border-vc-line pt-6">
-            <div class="flex items-baseline justify-between gap-4">
-              <span class="text-vc-ink">You pay</span><span class="text-3xl font-light tracking-tight" id="roi-pay">$680</span>
-            </div>
-            <div class="roi-bar mt-2"><i id="roi-pay-bar" style="width:18%;background:#090E1F"></i></div>
-            <p class="text-sm text-vc-ink2 mt-2" id="roi-pay-how"></p>
-          </div>
-          <div class="mt-6">
-            <div class="flex items-baseline justify-between gap-4">
-              <span class="text-vc-ink">Work you would have lost without it</span><span class="text-3xl font-light tracking-tight"><span class="vc-hl" id="roi-lost">$3,718</span></span>
-            </div>
-            <div class="roi-bar mt-2"><i id="roi-lost-bar" style="width:100%;background:#C8FF1A"></i></div>
-            <p class="text-sm text-vc-ink2 mt-2" id="roi-lost-how"></p>
-          </div>
-          <p class="text-lg text-vc-ink font-medium mt-7 leading-snug" id="roi-say"></p>
-        </details>
-      </div>
     </div>
   </section>
 
@@ -616,27 +563,6 @@
       function conv(usd, round) { var v = cur === "cad" ? usd * RATE : usd; round = round || 1; return Math.round(v / round) * round; }
       function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
       var $ = function (id) { return document.getElementById(id); };
-      function drawRoi() {
-        var jobs = Number($("roi-jobs").value), value = conv(Number($("roi-value").value));
-        var min = conv(PRICE.min), per = conv(PRICE.perJob), max = conv(PRICE.max);
-        var extra = Math.max(0, jobs - PRICE.included), raw = min + extra * per, pay = Math.min(max, raw), capped = raw >= max;
-        var booked = jobs * value, lost = booked / 2;
-        $("roi-jobs-out").textContent = jobs;
-        $("roi-value-out").textContent = money(value);
-        $("roi-pay").textContent = money(pay);
-        $("roi-lost").textContent = money(lost);
-        var top = Math.max(pay, lost, 1);
-        $("roi-pay-bar").style.width = Math.max(2, pay / top * 100) + "%";
-        $("roi-lost-bar").style.width = Math.max(lost ? 2 : 0, lost / top * 100) + "%";
-        $("roi-pay-how").textContent = capped ? "That is the most you pay in a month. Every job we book after this costs you nothing more." :
-          extra > 0 ? money(min) + " minimum, plus " + extra + " more " + (extra === 1 ? "job" : "jobs") + " at " + money(per) + " each. Your bill went up only because we booked you more work." :
-          "The minimum. It already covers your first " + PRICE.included + " booked jobs.";
-        $("roi-lost-how").textContent = jobs + (jobs === 1 ? " job" : " jobs") + " at " + money(value) + " is " + money(booked) + " of booked work. About half of those callers would have called back anyway, so we count only half.";
-        var per1 = lost / pay;
-        $("roi-say").textContent = jobs === 0 ? "In a month with no booked jobs you still pay the minimum." :
-          per1 >= 1 ? "For every $1 you pay, you keep about " + (per1 >= 10 ? "$" + Math.round(per1) : "$" + per1.toFixed(2)) + " of work you would have lost." :
-          "At these numbers the work you keep is less than what you pay.";
-      }
       function drawCards() {
         var value = conv(400), min = conv(PRICE.min), per = conv(PRICE.perJob), max = conv(PRICE.max);
         Array.prototype.forEach.call(document.querySelectorAll("[data-card-jobs]"), function (c) {
@@ -659,13 +585,11 @@
         Array.prototype.forEach.call(document.querySelectorAll(".cur-btn"), function (b) {
           b.setAttribute("aria-pressed", b.getAttribute("data-cur") === cur ? "true" : "false");
         });
-        drawRoi(); drawCards();
+        drawCards();
       }
       Array.prototype.forEach.call(document.querySelectorAll(".cur-btn"), function (b) {
         b.addEventListener("click", function () { cur = b.getAttribute("data-cur"); drawAll(); });
       });
-      $("roi-jobs").addEventListener("input", drawRoi);
-      $("roi-value").addEventListener("input", drawRoi);
       drawAll();
     })();
   </script>
