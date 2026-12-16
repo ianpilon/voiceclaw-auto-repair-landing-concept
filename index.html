@@ -422,9 +422,13 @@
           <p class="text-sm text-vc-ink2 mb-6">
             This is a demonstration with synthetic data. Nothing is really booked and no text is sent. A live call ends after two minutes.
           </p>
-          <a href="https://cal.com/ian-pilon/20min" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-transparent border border-vc-ink/25 text-vc-ink font-medium text-base hover:border-vc-ink/60 transition-all">
-            Book a call →
-          </a>
+          <div class="vd-controls" style="margin-top:0">
+            <button type="button" id="vd-call" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-vc-cta text-vc-dink font-medium text-base hover:shadow-xl transition-all">
+              Start the call
+            </button>
+            <p class="text-sm text-vc-ink2 mt-3" id="vd-status">Your browser will ask to use the microphone.</p>
+            <button type="button" id="vd-flip" class="text-sm font-medium text-vc-ink underline decoration-vc-accent decoration-[3px] underline-offset-4 mt-3" style="background:none;border:0;padding:0;cursor:pointer" hidden>See the call again</button>
+          </div>
         </div>
         <div>
           <div class="text-xs font-medium text-vc-ink uppercase tracking-[0.16em] mb-3" id="vd-label">The customer's call</div>
@@ -443,13 +447,6 @@
               </div>
               <div class="vd-owner-msg" id="vd-owner-body"></div>
             </div>
-          </div>
-          <div class="vd-controls">
-            <button type="button" id="vd-call" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-vc-cta text-vc-dink font-medium text-base hover:shadow-xl transition-all">
-              Start the call
-            </button>
-            <p class="text-sm text-vc-ink2 mt-3" id="vd-status">Your browser will ask to use the microphone.</p>
-            <button type="button" id="vd-flip" class="text-sm font-medium text-vc-ink underline decoration-vc-accent decoration-[3px] underline-offset-4 mt-3" style="background:none;border:0;padding:0;cursor:pointer" hidden>See the call again</button>
           </div>
         </div>
       </div>
