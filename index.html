@@ -256,6 +256,9 @@
         <span class="text-sm text-vc-ink2 mr-1">Show prices in</span>
         <button type="button" class="cur-btn" data-cur="cad" aria-pressed="true">Canadian dollars</button>
         <button type="button" class="cur-btn" data-cur="usd" aria-pressed="false">United States dollars</button>
+        <span class="text-sm text-vc-ink2 mr-1 ml-4">Count the work as</span>
+        <button type="button" class="cur-btn view-btn" data-view="sales" aria-pressed="true">Sale price</button>
+        <button type="button" class="cur-btn view-btn" data-view="profit" aria-pressed="false">Your profit</button>
       </div>
       <div class="grid md:grid-cols-3 gap-5 items-stretch">
         <div class="bg-white border rounded-2xl p-6 border-vc-line" data-card-jobs="5">
@@ -264,7 +267,7 @@
           <div class="text-sm text-vc-ink2">You pay</div>
           <div class="text-4xl font-light tracking-tight mb-1" data-card="pay"></div>
           <div class="text-sm text-vc-ink2 mb-5" data-card="how"></div>
-          <div class="text-sm text-vc-ink2">Work you would have lost without it</div>
+          <div class="text-sm text-vc-ink2" data-card="lostlabel">Work you would have lost without it</div>
           <div class="text-4xl font-light tracking-tight mb-1"><span class="vc-hl" data-card="lost"></span></div>
           <div class="text-sm text-vc-ink2" data-card="say"></div>
         </div>
@@ -274,7 +277,7 @@
           <div class="text-sm text-vc-ink2">You pay</div>
           <div class="text-4xl font-light tracking-tight mb-1" data-card="pay"></div>
           <div class="text-sm text-vc-ink2 mb-5" data-card="how"></div>
-          <div class="text-sm text-vc-ink2">Work you would have lost without it</div>
+          <div class="text-sm text-vc-ink2" data-card="lostlabel">Work you would have lost without it</div>
           <div class="text-4xl font-light tracking-tight mb-1"><span class="vc-hl" data-card="lost"></span></div>
           <div class="text-sm text-vc-ink2" data-card="say"></div>
         </div>
@@ -284,12 +287,12 @@
           <div class="text-sm text-vc-ink2">You pay</div>
           <div class="text-4xl font-light tracking-tight mb-1" data-card="pay"></div>
           <div class="text-sm text-vc-ink2 mb-5" data-card="how"></div>
-          <div class="text-sm text-vc-ink2">Work you would have lost without it</div>
+          <div class="text-sm text-vc-ink2" data-card="lostlabel">Work you would have lost without it</div>
           <div class="text-4xl font-light tracking-tight mb-1"><span class="vc-hl" data-card="lost"></span></div>
           <div class="text-sm text-vc-ink2" data-card="say"></div>
         </div>
       </div>
-      <p class="text-sm text-vc-ink2 mt-5 max-w-4xl">Each example uses a typical repair job of <span data-usd="500">$715</span>, the middle of what shops report. We count only half of the booked work as work you would have lost, because about half of those callers would have called back anyway.</p>
+      <p class="text-sm text-vc-ink2 mt-5 max-w-4xl">Each example uses a typical repair job of <span data-usd="500">$715</span>, the middle of what shops report. We count only half of the booked work as work you would have lost, because about half of those callers would have called back anyway.<span id="view-note"></span></p>
       <p class="text-sm text-vc-ink2 mt-3 max-w-4xl"><strong class="text-vc-ink">The whole price:</strong> <span data-usd="400">$572</span> a month, which includes your first 10 booked jobs. <span data-usd="25">$36</span> for each booked job after that. Never more than <span data-usd="1200">$1,716</span> in a month. One-time setup of <span data-usd="1000">$1,430</span>, and we build your agent for you. A booked job is an appointment VoiceClaw puts on your schedule. It counts even if the customer does not show up, so the agent texts each customer a reminder. The monthly minimum will include a set amount of call time, and we are setting that amount with our first shops. Month-to-month. Cancel anytime.</p>
 
     </div>
@@ -563,16 +566,21 @@
       function conv(usd, round) { var v = cur === "cad" ? usd * RATE : usd; round = round || 1; return Math.round(v / round) * round; }
       function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
       var $ = function (id) { return document.getElementById(id); };
+      var view = "sales", MARGIN = 0.5;   // "profit" counts the shop's gross profit on the work, at a 50% margin
       function drawCards() {
         var value = conv(500), min = conv(PRICE.min), per = conv(PRICE.perJob), max = conv(PRICE.max);
+        var profit = view === "profit";
+        document.getElementById("view-note").textContent = profit ? " Profit is counted at 50% of the sale price, a common gross margin for a repair shop." : "";
+        Array.prototype.forEach.call(document.querySelectorAll(".view-btn"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-view") === view ? "true" : "false"); });
         Array.prototype.forEach.call(document.querySelectorAll("[data-card-jobs]"), function (c) {
           var jobs = Number(c.getAttribute("data-card-jobs")), extra = Math.max(0, jobs - PRICE.included);
-          var pay = Math.min(max, min + extra * per), lost = jobs * value / 2, per1 = lost / pay;
+          var pay = Math.min(max, min + extra * per), lost = jobs * value / 2 * (profit ? MARGIN : 1), per1 = lost / pay;
           var set = function (k, t) { c.querySelector('[data-card="' + k + '"]').textContent = t; };
           set("pay", money(pay));
           set("how", extra > 0 ? money(min) + " minimum, plus " + extra + " more " + (extra === 1 ? "job" : "jobs") + " at " + money(per) + " each." : "The minimum. It covers your first " + PRICE.included + " booked jobs.");
+          set("lostlabel", profit ? "Profit you would have lost without it" : "Work you would have lost without it");
           set("lost", money(lost));
-          set("say", "For every $1 you pay, you keep about " + (per1 >= 10 ? "$" + Math.round(per1) : "$" + per1.toFixed(2)) + ".");
+          set("say", "For every $1 you pay, you keep about " + (per1 >= 10 ? "$" + Math.round(per1) : "$" + per1.toFixed(2)) + (profit ? " of profit." : "."));
         });
       }
       function drawAll() {
@@ -582,13 +590,16 @@
         Array.prototype.forEach.call(document.querySelectorAll("[data-cur-name]"), function (el) {
           el.textContent = cur === "cad" ? "Canadian dollars" : "United States dollars";
         });
-        Array.prototype.forEach.call(document.querySelectorAll(".cur-btn"), function (b) {
+        Array.prototype.forEach.call(document.querySelectorAll(".cur-btn[data-cur]"), function (b) {
           b.setAttribute("aria-pressed", b.getAttribute("data-cur") === cur ? "true" : "false");
         });
         drawCards();
       }
-      Array.prototype.forEach.call(document.querySelectorAll(".cur-btn"), function (b) {
+      Array.prototype.forEach.call(document.querySelectorAll(".cur-btn[data-cur]"), function (b) {
         b.addEventListener("click", function () { cur = b.getAttribute("data-cur"); drawAll(); });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".view-btn"), function (b) {
+        b.addEventListener("click", function () { view = b.getAttribute("data-view"); drawCards(); });
       });
       drawAll();
     })();
