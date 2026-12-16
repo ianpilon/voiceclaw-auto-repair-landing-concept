@@ -142,7 +142,7 @@
         <div class="text-xs md:text-sm text-vc-ink2 font-medium">Calls to auto service shops never reach a person, in a study of 8.7 million calls</div>
       </div>
       <a href="#the-math" class="block group">
-        <div class="text-3xl md:text-4xl font-light tracking-tight mb-1" data-usd="31200" data-round="1000">$45,000</div>
+        <div class="text-3xl md:text-4xl font-light tracking-tight mb-1" data-usd="39000" data-round="1000">$56,000</div>
         <div class="text-xs md:text-sm text-vc-ink2 font-medium">Work an example shop stops losing to missed calls each year. <span class="underline decoration-vc-accent decoration-2 underline-offset-2 text-vc-ink group-hover:decoration-vc-ink">See the math</span></div>
       </a>
     </div>
@@ -195,7 +195,7 @@
         <div>
           <div class="text-xs font-medium text-vc-ink uppercase tracking-[0.16em] mb-4">The Math</div>
           <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-tight mb-6">
-            <span class="vc-hl" data-usd="31200" data-round="1000">$45,000</span> a year in work you're not losing to missed calls.
+            <span class="vc-hl" data-usd="39000" data-round="1000">$56,000</span> a year in work you're not losing to missed calls.
           </h2>
           <p class="text-vc-ink2 text-lg leading-relaxed mb-6">
             VoiceClaw captures the repair orders you're losing to voicemail and keeps your techs on the shop floor, not on the phone. This is the arithmetic for one example shop. On a call, we run it with your numbers.
@@ -228,15 +228,15 @@
             </div>
             <div class="flex items-center justify-between gap-4 px-5 py-4">
               <span class="text-vc-ink">What a typical job is worth</span>
-              <span class="font-medium" data-usd="400">$572</span>
+              <span class="font-medium" data-usd="500">$715</span>
             </div>
             <div class="flex items-center justify-between gap-4 px-5 py-4">
               <span class="text-vc-ink">Work brought back each month</span>
-              <span class="font-medium" data-usd="2600" data-round="100">$3,700</span>
+              <span class="font-medium" data-usd="3250" data-round="50">$4,650</span>
             </div>
             <div class="flex items-center justify-between gap-4 px-5 py-4 bg-vc-accent/30 rounded-xl">
               <span class="font-medium">Work brought back each year</span>
-              <span class="font-medium text-vc-ink" data-usd="31200" data-round="1000">$45,000</span>
+              <span class="font-medium text-vc-ink" data-usd="39000" data-round="1000">$56,000</span>
             </div>
           </div>
         </div>
@@ -289,7 +289,7 @@
           <div class="text-sm text-vc-ink2" data-card="say"></div>
         </div>
       </div>
-      <p class="text-sm text-vc-ink2 mt-5 max-w-4xl">Each example uses a job worth <span data-usd="400">$572</span>. We count only half of the booked work as work you would have lost, because about half of those callers would have called back anyway.</p>
+      <p class="text-sm text-vc-ink2 mt-5 max-w-4xl">Each example uses a typical repair job of <span data-usd="500">$715</span>, the middle of what shops report. We count only half of the booked work as work you would have lost, because about half of those callers would have called back anyway.</p>
       <p class="text-sm text-vc-ink2 mt-3 max-w-4xl"><strong class="text-vc-ink">The whole price:</strong> <span data-usd="400">$572</span> a month, which includes your first 10 booked jobs. <span data-usd="25">$36</span> for each booked job after that. Never more than <span data-usd="1200">$1,716</span> in a month. One-time setup of <span data-usd="1000">$1,430</span>, and we build your agent for you. A booked job is an appointment VoiceClaw puts on your schedule. It counts even if the customer does not show up, so the agent texts each customer a reminder. The monthly minimum will include a set amount of call time, and we are setting that amount with our first shops. Month-to-month. Cancel anytime.</p>
 
     </div>
@@ -564,7 +564,7 @@
       function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
       var $ = function (id) { return document.getElementById(id); };
       function drawCards() {
-        var value = conv(400), min = conv(PRICE.min), per = conv(PRICE.perJob), max = conv(PRICE.max);
+        var value = conv(500), min = conv(PRICE.min), per = conv(PRICE.perJob), max = conv(PRICE.max);
         Array.prototype.forEach.call(document.querySelectorAll("[data-card-jobs]"), function (c) {
           var jobs = Number(c.getAttribute("data-card-jobs")), extra = Math.max(0, jobs - PRICE.included);
           var pay = Math.min(max, min + extra * per), lost = jobs * value / 2, per1 = lost / pay;
