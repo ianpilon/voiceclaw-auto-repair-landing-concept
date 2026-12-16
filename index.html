@@ -244,20 +244,56 @@
     </div>
   </section>
 
-  <!-- What it costs, with a calculator -->
+  <!-- What it costs: three example months, the price list, and a calculator -->
   <section id="what-it-costs" class="py-24 bg-vc-paper border-b border-vc-line" style="scroll-margin-top:80px">
     <div class="max-w-6xl mx-auto px-6">
-      <div class="grid md:grid-cols-2 gap-16 items-start">
+      <div class="text-xs font-medium text-vc-ink uppercase tracking-[0.16em] mb-4">What it costs</div>
+      <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-tight mb-5 max-w-3xl">
+        You pay more only when we book you more work.
+      </h2>
+      <p class="text-vc-ink2 text-lg mb-6 max-w-2xl">You never pick a plan. Your bill follows the work we book. Here are three months you might have.</p>
+      <div class="flex flex-wrap items-center gap-2 mb-8">
+        <span class="text-sm text-vc-ink2 mr-1">Show prices in</span>
+        <button type="button" class="cur-btn" data-cur="cad" aria-pressed="true">Canadian dollars</button>
+        <button type="button" class="cur-btn" data-cur="usd" aria-pressed="false">United States dollars</button>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5 items-stretch">
+        <div class="bg-white border rounded-2xl p-6 border-vc-line" data-card-jobs="5">
+          <div class="flex items-center justify-between gap-3 mb-4"><span class="text-xs font-medium text-vc-ink uppercase tracking-[0.16em]">A slow month</span></div>
+          <div class="text-vc-ink text-lg mb-5"><span class="font-medium">5</span> jobs booked by VoiceClaw</div>
+          <div class="text-sm text-vc-ink2">You pay</div>
+          <div class="text-4xl font-light tracking-tight mb-1" data-card="pay"></div>
+          <div class="text-sm text-vc-ink2 mb-5" data-card="how"></div>
+          <div class="text-sm text-vc-ink2">Work you would have lost without it</div>
+          <div class="text-4xl font-light tracking-tight mb-1"><span class="vc-hl" data-card="lost"></span></div>
+          <div class="text-sm text-vc-ink2" data-card="say"></div>
+        </div>
+        <div class="bg-white border rounded-2xl p-6 border-vc-ink shadow-xl" data-card-jobs="13">
+          <div class="flex items-center justify-between gap-3 mb-4"><span class="text-xs font-medium text-vc-ink uppercase tracking-[0.16em]">A typical month</span><span class="text-xs font-medium uppercase tracking-wide px-2 py-0.5 rounded-full" style="background:#C8FF1A;color:#090E1F">What we expect</span></div>
+          <div class="text-vc-ink text-lg mb-5"><span class="font-medium">13</span> jobs booked by VoiceClaw</div>
+          <div class="text-sm text-vc-ink2">You pay</div>
+          <div class="text-4xl font-light tracking-tight mb-1" data-card="pay"></div>
+          <div class="text-sm text-vc-ink2 mb-5" data-card="how"></div>
+          <div class="text-sm text-vc-ink2">Work you would have lost without it</div>
+          <div class="text-4xl font-light tracking-tight mb-1"><span class="vc-hl" data-card="lost"></span></div>
+          <div class="text-sm text-vc-ink2" data-card="say"></div>
+        </div>
+        <div class="bg-white border rounded-2xl p-6 border-vc-line" data-card-jobs="30">
+          <div class="flex items-center justify-between gap-3 mb-4"><span class="text-xs font-medium text-vc-ink uppercase tracking-[0.16em]">A busy month</span></div>
+          <div class="text-vc-ink text-lg mb-5"><span class="font-medium">30</span> jobs booked by VoiceClaw</div>
+          <div class="text-sm text-vc-ink2">You pay</div>
+          <div class="text-4xl font-light tracking-tight mb-1" data-card="pay"></div>
+          <div class="text-sm text-vc-ink2 mb-5" data-card="how"></div>
+          <div class="text-sm text-vc-ink2">Work you would have lost without it</div>
+          <div class="text-4xl font-light tracking-tight mb-1"><span class="vc-hl" data-card="lost"></span></div>
+          <div class="text-sm text-vc-ink2" data-card="say"></div>
+        </div>
+      </div>
+      <p class="text-sm text-vc-ink2 mt-4">Each example uses a job worth <span data-usd="400">$572</span>. We count only half of the booked work as work you would have lost, because about half of those callers would have called back anyway. The most you ever pay in a month is <span data-usd="1200">$1,716</span>, however many jobs we book.</p>
+
+      <div class="grid md:grid-cols-2 gap-12 lg:gap-16 items-start mt-14">
         <div>
-          <div class="text-xs font-medium text-vc-ink uppercase tracking-[0.16em] mb-4">What it costs</div>
-          <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-tight mb-6">
-            You pay more only when we book you more work.
-          </h2>
-          <div class="flex flex-wrap items-center gap-2 mb-6">
-            <span class="text-sm text-vc-ink2 mr-1">Show prices in</span>
-            <button type="button" class="cur-btn" data-cur="cad" aria-pressed="true">Canadian dollars</button>
-            <button type="button" class="cur-btn" data-cur="usd" aria-pressed="false">United States dollars</button>
-          </div>
+          <div class="text-xs font-medium text-vc-ink uppercase tracking-[0.16em] mb-4">The price list</div>
           <div class="bg-white border border-vc-line rounded-2xl p-2">
             <div class="divide-y divide-vc-line">
               <div class="flex items-center justify-between gap-4 px-5 py-4">
@@ -282,9 +318,9 @@
             A booked job is an appointment VoiceClaw puts on your schedule. It counts even if the customer does not show up, so the agent texts each customer a reminder. The monthly minimum will include a set amount of call time, and we are setting that amount with our first shops. Month-to-month. Cancel anytime.
           </p>
         </div>
-        <div class="roi bg-white border border-vc-line rounded-2xl p-7">
-          <div class="text-xs font-medium text-vc-ink uppercase tracking-[0.16em] mb-5">See it with your numbers</div>
-          <label class="block text-vc-ink" for="roi-jobs">
+        <details class="roi bg-white border border-vc-line rounded-2xl p-7">
+          <summary class="cursor-pointer text-xs font-medium text-vc-ink uppercase tracking-[0.16em]">Try your own numbers</summary>
+          <label class="block text-vc-ink mt-6" for="roi-jobs">
             <span class="flex items-baseline justify-between gap-4"><span>Jobs VoiceClaw books for you in a month</span><span class="text-2xl font-medium" id="roi-jobs-out">13</span></span>
             <input type="range" id="roi-jobs" min="5" max="60" step="1" value="13">
           </label>
@@ -294,7 +330,7 @@
           </label>
           <div class="mt-8 border-t border-vc-line pt-6">
             <div class="flex items-baseline justify-between gap-4">
-              <span class="text-vc-ink">You pay</span><span class="text-3xl font-light tracking-tight" id="roi-pay">$679</span>
+              <span class="text-vc-ink">You pay</span><span class="text-3xl font-light tracking-tight" id="roi-pay">$680</span>
             </div>
             <div class="roi-bar mt-2"><i id="roi-pay-bar" style="width:18%;background:#090E1F"></i></div>
             <p class="text-sm text-vc-ink2 mt-2" id="roi-pay-how"></p>
@@ -307,7 +343,7 @@
             <p class="text-sm text-vc-ink2 mt-2" id="roi-lost-how"></p>
           </div>
           <p class="text-lg text-vc-ink font-medium mt-7 leading-snug" id="roi-say"></p>
-        </div>
+        </details>
       </div>
     </div>
   </section>
@@ -601,6 +637,18 @@
           per1 >= 1 ? "For every $1 you pay, you keep about " + (per1 >= 10 ? "$" + Math.round(per1) : "$" + per1.toFixed(2)) + " of work you would have lost." :
           "At these numbers the work you keep is less than what you pay.";
       }
+      function drawCards() {
+        var value = conv(400), min = conv(PRICE.min), per = conv(PRICE.perJob), max = conv(PRICE.max);
+        Array.prototype.forEach.call(document.querySelectorAll("[data-card-jobs]"), function (c) {
+          var jobs = Number(c.getAttribute("data-card-jobs")), extra = Math.max(0, jobs - PRICE.included);
+          var pay = Math.min(max, min + extra * per), lost = jobs * value / 2, per1 = lost / pay;
+          var set = function (k, t) { c.querySelector('[data-card="' + k + '"]').textContent = t; };
+          set("pay", money(pay));
+          set("how", extra > 0 ? money(min) + " minimum, plus " + extra + " more " + (extra === 1 ? "job" : "jobs") + " at " + money(per) + " each." : "The minimum. It covers your first " + PRICE.included + " booked jobs.");
+          set("lost", money(lost));
+          set("say", "For every $1 you pay, you keep about " + (per1 >= 10 ? "$" + Math.round(per1) : "$" + per1.toFixed(2)) + ".");
+        });
+      }
       function drawAll() {
         Array.prototype.forEach.call(document.querySelectorAll("[data-usd]"), function (el) {
           el.textContent = money(conv(Number(el.getAttribute("data-usd")), Number(el.getAttribute("data-round")) || 1));
@@ -611,7 +659,7 @@
         Array.prototype.forEach.call(document.querySelectorAll(".cur-btn"), function (b) {
           b.setAttribute("aria-pressed", b.getAttribute("data-cur") === cur ? "true" : "false");
         });
-        drawRoi();
+        drawRoi(); drawCards();
       }
       Array.prototype.forEach.call(document.querySelectorAll(".cur-btn"), function (b) {
         b.addEventListener("click", function () { cur = b.getAttribute("data-cur"); drawAll(); });
