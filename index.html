@@ -45,6 +45,20 @@
     .vd-ask { text-align: left; font: inherit; font-size: 15px; color: #090E1F; background: #FFFFFF; border: 1px solid rgba(9,14,31,.12); border-radius: 999px; padding: 10px 16px; cursor: pointer; transition: border-color .15s; }
     .vd-ask:hover { border-color: rgba(9,14,31,.5); }
     .vd-ask:focus-visible, #vd-call:focus-visible { outline: 2px solid #5B7CFF; outline-offset: 3px; }
+    .cur-btn { font: inherit; font-size: 14px; color: #090E1F; background: #FFFFFF; border: 1px solid rgba(9,14,31,.15); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+    .cur-btn[aria-pressed="true"] { background: #090E1F; color: #F6F7F4; border-color: #090E1F; }
+    .cur-btn:focus-visible { outline: 2px solid #5B7CFF; outline-offset: 3px; }
+    .roi input[type=range] { width: 100%; accent-color: #5B7CFF; margin-top: 10px; }
+    .roi-bar { height: 14px; border-radius: 999px; background: rgba(9,14,31,.08); overflow: hidden; }
+    .roi-bar i { display: block; height: 100%; border-radius: 999px; transition: width .25s ease; }
+    .vd-phone::before, .vd-phone::after { z-index: 3; }
+    .vd-owner-screen { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; background: #F2F3F5; transform: translateX(100%); opacity: 0; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s ease; }
+    .vd-phone.owner .vd-owner-screen { transform: none; opacity: 1; }
+    .vd-phone.owner { animation: vdBuzz .45s ease .35s 1; }
+    @keyframes vdBuzz { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-3px); } 40% { transform: translateX(3px); } 60% { transform: translateX(-2px); } 80% { transform: translateX(2px); } }
+    .vd-owner-head { padding: 44px 18px 12px; background: #FFFFFF; border-bottom: 1px solid rgba(9,14,31,.08); font-size: 14px; }
+    .vd-owner-msg { margin: 14px 12px; padding: 14px 14px 12px; background: #FFFFFF; border-radius: 17px; border-bottom-left-radius: 5px; font-size: 13.5px; line-height: 1.45; box-shadow: 0 6px 18px rgba(9,14,31,.08); }
+    @media (prefers-reduced-motion: reduce) { .vd-owner-screen { transition: none; } .vd-phone.owner { animation: none; } }
     .vd-row { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid rgba(9,14,31,.08); }
     .vd-row:last-child { border-bottom: 0; }
     .vd-row span:first-child { color: #4A5163; }
@@ -128,7 +142,7 @@
         <div class="text-xs md:text-sm text-vc-ink2 font-medium">Calls to auto service shops never reach a person, in a study of 8.7 million calls</div>
       </div>
       <a href="#the-math" class="block group">
-        <div class="text-3xl md:text-4xl font-light tracking-tight mb-1">$31,000</div>
+        <div class="text-3xl md:text-4xl font-light tracking-tight mb-1" data-usd="31200" data-round="1000">$45,000</div>
         <div class="text-xs md:text-sm text-vc-ink2 font-medium">Work an example shop stops losing to missed calls each year. <span class="underline decoration-vc-accent decoration-2 underline-offset-2 text-vc-ink group-hover:decoration-vc-ink">See the math</span></div>
       </a>
     </div>
@@ -181,13 +195,13 @@
         <div>
           <div class="text-xs font-medium text-vc-ink uppercase tracking-[0.16em] mb-4">The Math</div>
           <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-tight mb-6">
-            <span class="vc-hl">$31,000</span> a year in work you're not losing to missed calls.
+            <span class="vc-hl" data-usd="31200" data-round="1000">$45,000</span> a year in work you're not losing to missed calls.
           </h2>
           <p class="text-vc-ink2 text-lg leading-relaxed mb-6">
             VoiceClaw captures the repair orders you're losing to voicemail and keeps your techs on the shop floor, not on the phone. This is the arithmetic for one example shop. On a call, we run it with your numbers.
           </p>
           <p class="text-sm text-vc-ink2">
-            Example shop, in US dollars. Nobody has published measured call figures for independent shops, so calls a month and the share who book are our own estimates. The 13% and the share of calls about booking come from a study of 8.7 million calls to auto service chains (Marchex, 2019). The share who would not have called back draws on that study and on 3.9 million missed calls to small businesses (Quo, 2026). The typical repair order of $400 to $599 is from the <a class="underline" href="https://img.ratchetandwrench.com/files/base/ebm/ratchetandwrench/document/2026/06/6a4277e469691969c387beca-2026_rwindustry_survey_fnl.pdf" target="_blank" rel="noopener">Ratchet+Wrench 2026 survey</a> of 430 shops.
+            Example shop, in <span data-cur-name>Canadian dollars</span>. The research figures come from the United States. Nobody has published measured call figures for independent shops, so calls a month and the share who book are our own estimates. The 13% and the share of calls about booking come from a study of 8.7 million calls to auto service chains (Marchex, 2019). The share who would not have called back draws on that study and on 3.9 million missed calls to small businesses (Quo, 2026). The typical repair order of <span data-usd="400">$572</span> to <span data-usd="599">$857</span> is from the <a class="underline" href="https://img.ratchetandwrench.com/files/base/ebm/ratchetandwrench/document/2026/06/6a4277e469691969c387beca-2026_rwindustry_survey_fnl.pdf" target="_blank" rel="noopener">Ratchet+Wrench 2026 survey</a> of 430 shops.
           </p>
         </div>
         <div class="bg-vc-paper border border-vc-line rounded-2xl p-2">
@@ -214,17 +228,85 @@
             </div>
             <div class="flex items-center justify-between gap-4 px-5 py-4">
               <span class="text-vc-ink">What a typical job is worth</span>
-              <span class="font-medium">$400</span>
+              <span class="font-medium" data-usd="400">$572</span>
             </div>
             <div class="flex items-center justify-between gap-4 px-5 py-4">
               <span class="text-vc-ink">Work brought back each month</span>
-              <span class="font-medium">$2,600</span>
+              <span class="font-medium" data-usd="2600" data-round="100">$3,700</span>
             </div>
             <div class="flex items-center justify-between gap-4 px-5 py-4 bg-vc-accent/30 rounded-xl">
               <span class="font-medium">Work brought back each year</span>
-              <span class="font-medium text-vc-ink">$31,000</span>
+              <span class="font-medium text-vc-ink" data-usd="31200" data-round="1000">$45,000</span>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What it costs, with a calculator -->
+  <section id="what-it-costs" class="py-24 bg-vc-paper border-b border-vc-line" style="scroll-margin-top:80px">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-16 items-start">
+        <div>
+          <div class="text-xs font-medium text-vc-ink uppercase tracking-[0.16em] mb-4">What it costs</div>
+          <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-tight mb-6">
+            You pay more only when we book you more work.
+          </h2>
+          <div class="flex flex-wrap items-center gap-2 mb-6">
+            <span class="text-sm text-vc-ink2 mr-1">Show prices in</span>
+            <button type="button" class="cur-btn" data-cur="cad" aria-pressed="true">Canadian dollars</button>
+            <button type="button" class="cur-btn" data-cur="usd" aria-pressed="false">United States dollars</button>
+          </div>
+          <div class="bg-white border border-vc-line rounded-2xl p-2">
+            <div class="divide-y divide-vc-line">
+              <div class="flex items-center justify-between gap-4 px-5 py-4">
+                <span class="text-vc-ink">Monthly minimum. It includes your first 10 booked jobs.</span>
+                <span class="font-medium" data-usd="400">$572</span>
+              </div>
+              <div class="flex items-center justify-between gap-4 px-5 py-4">
+                <span class="text-vc-ink">Each booked job after the first 10</span>
+                <span class="font-medium" data-usd="25">$36</span>
+              </div>
+              <div class="flex items-center justify-between gap-4 px-5 py-4">
+                <span class="text-vc-ink">The most you pay in any month, however many jobs we book</span>
+                <span class="font-medium" data-usd="1200">$1,716</span>
+              </div>
+              <div class="flex items-center justify-between gap-4 px-5 py-4">
+                <span class="text-vc-ink">One-time setup. We build your agent for you.</span>
+                <span class="font-medium" data-usd="1000">$1,430</span>
+              </div>
+            </div>
+          </div>
+          <p class="text-sm text-vc-ink2 mt-5">
+            A booked job is an appointment VoiceClaw puts on your schedule. It counts even if the customer does not show up, so the agent texts each customer a reminder. The monthly minimum will include a set amount of call time, and we are setting that amount with our first shops. Month-to-month. Cancel anytime.
+          </p>
+        </div>
+        <div class="roi bg-white border border-vc-line rounded-2xl p-7">
+          <div class="text-xs font-medium text-vc-ink uppercase tracking-[0.16em] mb-5">See it with your numbers</div>
+          <label class="block text-vc-ink" for="roi-jobs">
+            <span class="flex items-baseline justify-between gap-4"><span>Jobs VoiceClaw books for you in a month</span><span class="text-2xl font-medium" id="roi-jobs-out">13</span></span>
+            <input type="range" id="roi-jobs" min="0" max="60" step="1" value="13">
+          </label>
+          <label class="block text-vc-ink mt-6" for="roi-value">
+            <span class="flex items-baseline justify-between gap-4"><span>What a typical job is worth at your shop</span><span class="text-2xl font-medium" id="roi-value-out">$572</span></span>
+            <input type="range" id="roi-value" min="200" max="1000" step="25" value="400">
+          </label>
+          <div class="mt-8 border-t border-vc-line pt-6">
+            <div class="flex items-baseline justify-between gap-4">
+              <span class="text-vc-ink">You pay</span><span class="text-3xl font-light tracking-tight" id="roi-pay">$679</span>
+            </div>
+            <div class="roi-bar mt-2"><i id="roi-pay-bar" style="width:18%;background:#090E1F"></i></div>
+            <p class="text-sm text-vc-ink2 mt-2" id="roi-pay-how"></p>
+          </div>
+          <div class="mt-6">
+            <div class="flex items-baseline justify-between gap-4">
+              <span class="text-vc-ink">Work you would have lost without it</span><span class="text-3xl font-light tracking-tight"><span class="vc-hl" id="roi-lost">$3,718</span></span>
+            </div>
+            <div class="roi-bar mt-2"><i id="roi-lost-bar" style="width:100%;background:#C8FF1A"></i></div>
+            <p class="text-sm text-vc-ink2 mt-2" id="roi-lost-how"></p>
+          </div>
+          <p class="text-lg text-vc-ink font-medium mt-7 leading-snug" id="roi-say"></p>
         </div>
       </div>
     </div>
@@ -362,6 +444,7 @@
           </a>
         </div>
         <div>
+          <div class="text-xs font-medium text-vc-ink uppercase tracking-[0.16em] mb-3" id="vd-label">The customer's call</div>
           <div class="vd-phone" id="vd-phone">
             <div class="vd-bar">
               <span class="font-medium">Kestrel Lane Auto</span>
@@ -370,16 +453,20 @@
             <div class="vd-chat" id="vd-chat" aria-live="polite">
               <div class="vd-hint">Start the call, or pick a sample line.</div>
             </div>
+            <div class="vd-owner-screen" id="vd-owner" aria-hidden="true">
+              <div class="vd-owner-head">
+                <div class="font-medium">Kestrel Lane Auto front desk</div>
+                <div style="font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8A90A0">Text message · now</div>
+              </div>
+              <div class="vd-owner-msg" id="vd-owner-body"></div>
+            </div>
           </div>
           <div class="vd-controls">
             <button type="button" id="vd-call" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-vc-cta text-vc-dink font-medium text-base hover:shadow-xl transition-all">
               Start the call
             </button>
             <p class="text-sm text-vc-ink2 mt-3" id="vd-status">Your browser will ask to use the microphone.</p>
-          </div>
-          <div class="vc-card p-5 mt-6" id="vd-owner" hidden>
-            <div class="text-xs font-medium text-vc-ink uppercase tracking-[0.16em] mb-3">What the shop owner gets by text</div>
-            <div id="vd-owner-body" class="text-sm text-vc-ink leading-relaxed"></div>
+            <button type="button" id="vd-flip" class="text-sm font-medium text-vc-ink underline decoration-vc-accent decoration-[3px] underline-offset-4 mt-3" style="background:none;border:0;padding:0;cursor:pointer" hidden>See the call again</button>
           </div>
         </div>
       </div>
@@ -485,6 +572,56 @@
     </div>
   </footer>
 
+  <script>
+    // Prices are set in United States dollars and shown in Canadian dollars first.
+    (function () {
+      var RATE = 1.43, cur = "cad";
+      var PRICE = { min: 400, included: 10, perJob: 25, max: 1200 };   // United States dollars
+      function conv(usd, round) { var v = cur === "cad" ? usd * RATE : usd; round = round || 1; return Math.round(v / round) * round; }
+      function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+      var $ = function (id) { return document.getElementById(id); };
+      function drawRoi() {
+        var jobs = Number($("roi-jobs").value), value = conv(Number($("roi-value").value));
+        var min = conv(PRICE.min), per = conv(PRICE.perJob), max = conv(PRICE.max);
+        var extra = Math.max(0, jobs - PRICE.included), raw = min + extra * per, pay = Math.min(max, raw), capped = raw >= max;
+        var booked = jobs * value, lost = booked / 2;
+        $("roi-jobs-out").textContent = jobs;
+        $("roi-value-out").textContent = money(value);
+        $("roi-pay").textContent = money(pay);
+        $("roi-lost").textContent = money(lost);
+        var top = Math.max(pay, lost, 1);
+        $("roi-pay-bar").style.width = Math.max(2, pay / top * 100) + "%";
+        $("roi-lost-bar").style.width = Math.max(lost ? 2 : 0, lost / top * 100) + "%";
+        $("roi-pay-how").textContent = capped ? "That is the most you pay in a month. Every job we book after this costs you nothing more." :
+          extra > 0 ? money(min) + " minimum, plus " + extra + " more " + (extra === 1 ? "job" : "jobs") + " at " + money(per) + " each. Your bill went up only because we booked you more work." :
+          "The minimum. It already covers your first " + PRICE.included + " booked jobs.";
+        $("roi-lost-how").textContent = jobs + (jobs === 1 ? " job" : " jobs") + " at " + money(value) + " is " + money(booked) + " of booked work. About half of those callers would have called back anyway, so we count only half.";
+        var per1 = lost / pay;
+        $("roi-say").textContent = jobs === 0 ? "In a month with no booked jobs you still pay the minimum." :
+          per1 >= 1 ? "For every $1 you pay, you keep about " + (per1 >= 10 ? "$" + Math.round(per1) : "$" + per1.toFixed(2)) + " of work you would have lost." :
+          "At these numbers the work you keep is less than what you pay.";
+      }
+      function drawAll() {
+        Array.prototype.forEach.call(document.querySelectorAll("[data-usd]"), function (el) {
+          el.textContent = money(conv(Number(el.getAttribute("data-usd")), Number(el.getAttribute("data-round")) || 1));
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-cur-name]"), function (el) {
+          el.textContent = cur === "cad" ? "Canadian dollars" : "United States dollars";
+        });
+        Array.prototype.forEach.call(document.querySelectorAll(".cur-btn"), function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-cur") === cur ? "true" : "false");
+        });
+        drawRoi();
+      }
+      Array.prototype.forEach.call(document.querySelectorAll(".cur-btn"), function (b) {
+        b.addEventListener("click", function () { cur = b.getAttribute("data-cur"); drawAll(); });
+      });
+      $("roi-jobs").addEventListener("input", drawRoi);
+      $("roi-value").addEventListener("input", drawRoi);
+      drawAll();
+    })();
+  </script>
+
   <script type="module">
     // Live demo. Voice runs in the browser through Vapi, with the assistant defined
     // here on the page. There is no phone number and no server behind it.
@@ -515,7 +652,17 @@
     function setPhone(label, live) { stateEl.textContent = label; phone.classList.toggle("live", !!live); }
 
     // ---------- what the owner gets ----------
+    const flipBtn = $("vd-flip"), labelEl = $("vd-label");
+    let pendingOwner = null;
+    function setFace(owner) {
+      phone.classList.toggle("owner", owner);
+      $("vd-owner").setAttribute("aria-hidden", owner ? "false" : "true");
+      labelEl.textContent = owner ? "The shop owner's phone" : "The customer's call";
+      flipBtn.textContent = owner ? "See the call again" : "See the shop owner's text";
+    }
     function showOwner(title, rows, note) {
+      // During a live call the text waits until the call ends, so the conversation stays on screen.
+      if (callState !== "idle") { pendingOwner = [title, rows, note]; return; }
       const body = $("vd-owner-body");
       body.innerHTML = "";
       const h = document.createElement("div"); h.className = "font-medium mb-2"; h.textContent = title; body.appendChild(h);
@@ -527,9 +674,11 @@
         r.append(a, b); body.appendChild(r);
       });
       if (note) { const n = document.createElement("div"); n.className = "text-vc-ink2 mt-3"; n.textContent = note; body.appendChild(n); }
-      $("vd-owner").hidden = false;
+      flipBtn.hidden = false;
+      setFace(true);
     }
-    function hideOwner() { $("vd-owner").hidden = true; }
+    function hideOwner() { pendingOwner = null; flipBtn.hidden = true; setFace(false); }
+    flipBtn.addEventListener("click", () => setFace(!phone.classList.contains("owner")));
     function ownerFromTool(name, a) {
       const car = [a.year, a.make, a.model].filter(Boolean).join(" ");
       if (name === "book_appointment") {
@@ -593,7 +742,7 @@
       if (run !== simRun) return;
       ownerFromTool(sim.tool[0], sim.tool[1]);
       setPhone("standby", false);
-      statusEl.textContent = "Sample call finished. Start a live call to try it yourself.";
+      statusEl.textContent = "Sample call finished. This is the text the shop owner gets.";
     }
     document.querySelectorAll(".vd-ask").forEach(b => b.addEventListener("click", () => playSim(Number(b.dataset.sim))));
 
@@ -659,7 +808,7 @@ Rules:
       const { default: Vapi } = await import("https://esm.sh/@vapi-ai/web@2.3.8");
       vapi = new Vapi(VAPI_PUBLIC_KEY);
       vapi.on("call-start", () => setCall("active", "Connected. Talk the way you would on the phone. Headphones help."));
-      vapi.on("call-end", () => setCall("idle", "Call ended. Start again, or book a call with us."));
+      vapi.on("call-end", () => { setCall("idle", "Call ended. Start again, or book a call with us."); if (pendingOwner) { const p = pendingOwner; pendingOwner = null; setTimeout(() => showOwner(...p), 600); } });
       vapi.on("error", (e) => { console.error("Voice error", e); setCall("idle", "The voice call could not start. You can still watch a sample call."); });
       vapi.on("message", (msg) => {
         if (msg?.type === "transcript" && msg.transcriptType === "final" && msg.transcript) addBubble(msg.role === "user" ? "user" : "bot", msg.transcript);
